@@ -1,0 +1,353 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10063B6D4543BECD8EC88FAF /* SoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B99AFED66E8B466C667272 /* SoundView.swift */; };
+		214B5E97EEE31F9BF2F92F1D /* CheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848D7BA983090FBA29810D96 /* CheckView.swift */; };
+		27C438258D7A167F1D67E27F /* YOLOv3Tiny.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 6F34A8A7861E912334B40941 /* YOLOv3Tiny.mlmodel */; };
+		A7F877A132D9C53277DF0DE1 /* cough_woman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 97E389D6B796E43968B57A6B /* cough_woman.m4a */; };
+		A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */; };
+		BAFCD2F46C368EDB50EBAF76 /* cough_man.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FAE9D813157E231059D95B78 /* cough_man.m4a */; };
+		DC5035862F2F09570CBC192D /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7441FF16DB2FFB1345BBE955 /* CameraModel.swift */; };
+		E392649CD6D6DC01E7BEF3A8 /* water.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 41D5148AE203C898AB0BDAD3 /* water.m4a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		41D5148AE203C898AB0BDAD3 /* water.m4a */ = {isa = PBXFileReference; path = water.m4a; sourceTree = "<group>"; };
+		6DDAE321B5759A356CB94AEB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6F34A8A7861E912334B40941 /* YOLOv3Tiny.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = YOLOv3Tiny.mlmodel; sourceTree = "<group>"; };
+		7441FF16DB2FFB1345BBE955 /* CameraModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraModel.swift; sourceTree = "<group>"; };
+		848D7BA983090FBA29810D96 /* CheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckView.swift; sourceTree = "<group>"; };
+		96B99AFED66E8B466C667272 /* SoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundView.swift; sourceTree = "<group>"; };
+		97E389D6B796E43968B57A6B /* cough_woman.m4a */ = {isa = PBXFileReference; path = cough_woman.m4a; sourceTree = "<group>"; };
+		F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToiletSafeApp.swift; sourceTree = "<group>"; };
+		F4F916ABA8D927F24E06DF14 /* ToiletSafe.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ToiletSafe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FAE9D813157E231059D95B78 /* cough_man.m4a */ = {isa = PBXFileReference; path = cough_man.m4a; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		05263DBA05D01F3A90903D1C = {
+			isa = PBXGroup;
+			children = (
+				705C054CB9936692F1E46A17 /* ToiletSafe */,
+				6D95A2D318C4D5ACDA556395 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1F9733B3ADF4F29233575DB7 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FAE9D813157E231059D95B78 /* cough_man.m4a */,
+				97E389D6B796E43968B57A6B /* cough_woman.m4a */,
+				41D5148AE203C898AB0BDAD3 /* water.m4a */,
+				6F34A8A7861E912334B40941 /* YOLOv3Tiny.mlmodel */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		6D95A2D318C4D5ACDA556395 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F4F916ABA8D927F24E06DF14 /* ToiletSafe.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		705C054CB9936692F1E46A17 /* ToiletSafe */ = {
+			isa = PBXGroup;
+			children = (
+				7441FF16DB2FFB1345BBE955 /* CameraModel.swift */,
+				848D7BA983090FBA29810D96 /* CheckView.swift */,
+				6DDAE321B5759A356CB94AEB /* Info.plist */,
+				96B99AFED66E8B466C667272 /* SoundView.swift */,
+				F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */,
+				1F9733B3ADF4F29233575DB7 /* Resources */,
+			);
+			path = ToiletSafe;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A7942B0547E514CE918555D6 /* ToiletSafe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B0055D3CF789E81008023BA4 /* Build configuration list for PBXNativeTarget "ToiletSafe" */;
+			buildPhases = (
+				D7F983EEF803B7CE47FB754E /* Sources */,
+				727F4CD6CD3D8440F8CA7CB4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ToiletSafe;
+			packageProductDependencies = (
+			);
+			productName = ToiletSafe;
+			productReference = F4F916ABA8D927F24E06DF14 /* ToiletSafe.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E3C24C459EA0095F80F26C03 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A7942B0547E514CE918555D6 = {
+						DevelopmentTeam = 49X7FJ98F4;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 106BE87E1B0E91776E093899 /* Build configuration list for PBXProject "ToiletSafe" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 05263DBA05D01F3A90903D1C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6D95A2D318C4D5ACDA556395 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A7942B0547E514CE918555D6 /* ToiletSafe */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		727F4CD6CD3D8440F8CA7CB4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BAFCD2F46C368EDB50EBAF76 /* cough_man.m4a in Resources */,
+				A7F877A132D9C53277DF0DE1 /* cough_woman.m4a in Resources */,
+				E392649CD6D6DC01E7BEF3A8 /* water.m4a in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D7F983EEF803B7CE47FB754E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC5035862F2F09570CBC192D /* CameraModel.swift in Sources */,
+				214B5E97EEE31F9BF2F92F1D /* CheckView.swift in Sources */,
+				10063B6D4543BECD8EC88FAF /* SoundView.swift in Sources */,
+				A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */,
+				27C438258D7A167F1D67E27F /* YOLOv3Tiny.mlmodel in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1073FBB16B8872E59E8B14C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 49X7FJ98F4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ToiletSafe/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "변기세이프";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "변기 안쪽을 가리고 깨끗한지 확인하기 위해 카메라를 사용합니다.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.toiletsafe.app7341;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		477C0D8FFAC438621885D854 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8C3FBD7CE26EA6DB32229290 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 49X7FJ98F4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ToiletSafe/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "변기세이프";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "변기 안쪽을 가리고 깨끗한지 확인하기 위해 카메라를 사용합니다.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.toiletsafe.app7341;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A941BD599553C53908E63A51 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		106BE87E1B0E91776E093899 /* Build configuration list for PBXProject "ToiletSafe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A941BD599553C53908E63A51 /* Debug */,
+				477C0D8FFAC438621885D854 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B0055D3CF789E81008023BA4 /* Build configuration list for PBXNativeTarget "ToiletSafe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1073FBB16B8872E59E8B14C9 /* Debug */,
+				8C3FBD7CE26EA6DB32229290 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E3C24C459EA0095F80F26C03 /* Project object */;
+}
