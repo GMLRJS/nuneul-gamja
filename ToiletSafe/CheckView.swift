@@ -37,7 +37,7 @@ struct CheckView: View {
                 .padding()
 
                 if camera.permissionDenied {
-                    Text("설정 > 변기세이프에서\n카메라를 허용해 주세요")
+                    Text("설정 > 판도라의상자에서\n카메라를 허용해 주세요")
                         .multilineTextAlignment(.center)
                         .padding()
                         .background(.black.opacity(0.8), in: RoundedRectangle(cornerRadius: 16))

@@ -165,7 +165,7 @@
 				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ToiletSafe/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "변기세이프";
+				INFOPLIST_KEY_CFBundleDisplayName = "판도라의상자";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "변기 안쪽을 가리고 깨끗한지 확인하기 위해 카메라를 사용합니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -247,7 +247,7 @@
 				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ToiletSafe/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "변기세이프";
+				INFOPLIST_KEY_CFBundleDisplayName = "판도라의상자";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "변기 안쪽을 가리고 깨끗한지 확인하기 위해 카메라를 사용합니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
