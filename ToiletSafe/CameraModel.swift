@@ -10,7 +10,21 @@ enum Verdict: Equatable {
     case lidClosed   // 뚜껑이 닫혀 있는 것 같음
     case checking    // 안쪽 확인 중
     case safe        // 깨끗함
-    case warning     // 뭔가 있음 (또는 판단 불가)
+    case caution(CautionReason) // 애매함 → 다시 비춰 달라고 안내
+    case warning     // 뭔가 있음 (또는 3초 넘게 애매함)
+}
+
+enum CautionReason: Equatable {
+    case dark, tooClose, shaky, unclear
+
+    var hint: String {
+        switch self {
+        case .dark: return "너무 어두워요 · 플래시를 켰어요"
+        case .tooClose: return "너무 가까워요 · 한 걸음 뒤로"
+        case .shaky: return "흔들려요 · 잠깐 멈춰 주세요"
+        case .unclear: return "잘 안 보여요 · 정면에서 비춰 주세요"
+        }
+    }
 }
 
 /// 판정 기준값. 실제 화장실에서 써 보면서 조정하는 숫자들.
@@ -26,6 +40,14 @@ enum Tuning {
     static let safeStreak = 8
     /// 변기를 놓쳐도 이 프레임 수만큼은 마지막 위치를 유지
     static let keepBoxFrames = 15
+    /// 최근 판정 중 "뭔가 있음"이 이만큼 이상이면 WARNING
+    static let dirtyToWarn = 3
+    /// CAUTION이 이 시간(초)보다 오래 가면 WARNING
+    static let cautionMaxSeconds: TimeInterval = 3
+    /// 상자 가로나 세로가 화면의 이 비율을 넘으면 너무 가까움
+    static let tooCloseSize: CGFloat = 0.92
+    /// 프레임 사이 상자 중심 이동이 이보다 크면 흔들림
+    static let shakyMove: CGFloat = 0.05
 }
 
 final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
@@ -47,6 +69,9 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     private var missCount = 0
     private var history: [Reading] = []
     private var frameCount = 0
+    private var device: AVCaptureDevice?
+    private var shaky = false
+    private var cautionSince: Date?
 
     private enum Reading { case clean, dirty, flat, dark }
 
@@ -85,7 +110,16 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     }
 
     func stop() {
-        queue.async { if self.session.isRunning { self.session.stopRunning() } }
+        queue.async {
+            self.setTorch(false)
+            if self.session.isRunning { self.session.stopRunning() }
+        }
+    }
+
+    private func setTorch(_ on: Bool) {
+        guard let d = device, d.hasTorch, (d.torchMode == .on) != on, (try? d.lockForConfiguration()) != nil else { return }
+        d.torchMode = on ? .on : .off
+        d.unlockForConfiguration()
     }
 
     private func run() {
@@ -116,6 +150,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             return
         }
         session.addInput(input)
+        self.device = device
 
         let output = AVCaptureVideoDataOutput()
         output.alwaysDiscardsLateVideoFrames = true
@@ -138,6 +173,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         if let found {
             missCount = 0
             if let s = smoothBox {
+                shaky = hypot(found.midX - s.midX, found.midY - s.midY) > Tuning.shakyMove
                 smoothBox = lerp(s, found, 0.5)
             } else {
                 smoothBox = found
@@ -156,7 +192,14 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         }
 
         let box = smoothBox
-        let v = decide(hasBox: box != nil)
+        var v = decide(box: box)
+        if case .caution(let reason) = v {
+            if reason == .dark { setTorch(true) }
+            if cautionSince == nil { cautionSince = Date() }
+            if let t = cautionSince, Date().timeIntervalSince(t) > Tuning.cautionMaxSeconds { v = .warning }
+        } else {
+            cautionSince = nil
+        }
         DispatchQueue.main.async {
             self.toiletBox = box
             self.verdict = v
@@ -216,16 +259,21 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         return .clean
     }
 
-    private func decide(hasBox: Bool) -> Verdict {
-        guard hasBox else { return .searching }
+    private func decide(box: CGRect?) -> Verdict {
+        guard let box else { return .searching }
         guard history.count >= 4 else { return .checking }
         let recent = history.suffix(Tuning.safeStreak)
+        if recent.filter({ $0 == .dirty }).count >= Tuning.dirtyToWarn { return .warning }
         if recent.filter({ $0 == .flat }).count >= recent.count - 1 { return .lidClosed }
         if recent.count >= Tuning.safeStreak, recent.allSatisfy({ $0 == .clean }) { return .safe }
         if recent.count < Tuning.safeStreak && !recent.contains(where: { $0 == .dirty || $0 == .dark }) {
             return .checking
         }
-        return .warning   // 뭔가 있거나 애매하면 경고
+        // 여기까지 왔으면 애매함 → 이유를 골라서 안내
+        if history.last == .dark { return .caution(.dark) }
+        if box.width > Tuning.tooCloseSize || box.height > Tuning.tooCloseSize { return .caution(.tooClose) }
+        if shaky { return .caution(.shaky) }
+        return .caution(.unclear)
     }
 
     private func lerp(_ a: CGRect, _ b: CGRect, _ t: CGFloat) -> CGRect {

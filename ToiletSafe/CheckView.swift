@@ -52,12 +52,20 @@ struct CheckView: View {
             if new == .safe && old != .safe {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             }
+            if case .caution = new, !isCaution(old) {
+                UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            }
         }
         .onReceive(alarm) { _ in
             guard camera.verdict == .warning else { flash = false; return }
             flash.toggle()
             if flash { UINotificationFeedbackGenerator().notificationOccurred(.error) }
         }
+    }
+
+    private func isCaution(_ v: Verdict) -> Bool {
+        if case .caution = v { return true }
+        return false
     }
 
     @ViewBuilder private var bottomPanel: some View {
@@ -129,6 +137,18 @@ struct StatusBanner: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
                     .background(.green, in: RoundedRectangle(cornerRadius: 20))
+            case .caution(let reason):
+                VStack(spacing: 4) {
+                    Text("CAUTION")
+                        .font(.system(size: 48, weight: .black))
+                        .foregroundStyle(.black)
+                    Text(reason.hint)
+                        .font(.headline)
+                        .foregroundStyle(.black.opacity(0.8))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+                .background(.orange, in: RoundedRectangle(cornerRadius: 20))
             case .warning:
                 Text("WARNING!!!!!!!!")
                     .font(.system(size: 44, weight: .black))
