@@ -1,0 +1,65 @@
+<p align="center">
+  <img src="icon/icon.png" width="120" alt="눈을감자 아이콘">
+</p>
+
+<h1 align="center">눈을감자</h1>
+
+<p align="center">
+  공중화장실 칸 문을 열 때, 보고 싶지 않은 건 미리 가려 주는 아이폰 앱
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/iOS-17%2B-black?logo=apple">
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white">
+  <img src="https://img.shields.io/badge/Core%20ML-YOLOv3%20Tiny-34C759">
+  <img src="https://img.shields.io/badge/Vision-AVFoundation-555">
+</p>
+
+---
+
+## 무엇을 하나요
+
+칸 문을 열기 전에 폰 화면만 보세요. 변기 안쪽은 처음부터 무지개 무늬로 가려져 있고, 깨끗할 때만 알려 줘요.
+
+| 결과 | 뜻 |
+|---|---|
+| **SAFE** | 깨끗해요. "안쪽 보기"를 누르면 가림막이 걷혀요 |
+| **CAUTION** | 애매해요. 이유를 알려 주고, 어두우면 플래시를 켜요. 3초가 지나도 애매하면 WARNING |
+| **WARNING!!!!!!!!** | 뚜껑을 닫고 물부터 내리세요 |
+
+그 밖에
+
+- **소리**: 물소리, 노크 대신 헛기침 소리 (실제 녹음, CC0)
+- **읽을거리**: 공중화장실엔 샴푸가 없어서, 집에서 괜히 정독하던 샴푸·린스 뒷면을 읽는 화면
+
+## 어떻게 판단하나요
+
+1. **찾기**: Apple이 제공하는 Core ML 모델(YOLOv3 Tiny)로 카메라 화면에서 변기(COCO `toilet`)를 찾아요. 못 찾으면 화면 가운데를 가려요.
+2. **가리기**: 찾은 상자의 아래쪽에 맞춰 무지개 타원 가림막을 그려요. 변기 테두리는 보이고 안쪽만 가려져요.
+3. **판정**: 가려진 안쪽 가운데 영역의 색을 분석해서 갈색·노란색 비율로 판정해요. 기준값은 `CameraModel.swift`의 `Tuning`에 모여 있어요.
+
+화면에 보이는 영상은 폰 안에서만 처리하고 저장하거나 보내지 않아요.
+
+## 구조
+
+```
+ToiletSafe/
+├── ToiletSafe/
+│   ├── CameraModel.swift   # 카메라, 변기 찾기, 색 판정
+│   ├── CheckView.swift     # 가림막과 SAFE/CAUTION/WARNING 화면
+│   ├── SoundView.swift     # 물소리·헛기침
+│   └── ReadView.swift      # 제품 뒷면 읽을거리
+├── icon/                   # 앱 아이콘 만드는 스크립트
+├── SOUND_CREDITS.txt       # 소리 출처
+└── project.yml             # XcodeGen 설정
+```
+
+## 빌드
+
+```bash
+brew install xcodegen
+xcodegen generate
+open ToiletSafe.xcodeproj
+```
+
+`project.yml`의 팀 ID를 본인 것으로 바꾼 뒤 실기기로 실행하세요. 카메라가 필요해서 시뮬레이터에서는 동작하지 않아요.
