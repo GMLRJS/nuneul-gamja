@@ -8,8 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		10063B6D4543BECD8EC88FAF /* SoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96B99AFED66E8B466C667272 /* SoundView.swift */; };
+		20065626C1DFE58248A29305 /* ReadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70E75999599E10C8F20849D9 /* ReadView.swift */; };
 		214B5E97EEE31F9BF2F92F1D /* CheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848D7BA983090FBA29810D96 /* CheckView.swift */; };
 		27C438258D7A167F1D67E27F /* YOLOv3Tiny.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 6F34A8A7861E912334B40941 /* YOLOv3Tiny.mlmodel */; };
+		8B3E397051D35137C6A278D6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4D39D14F34538DF5B48468C4 /* Assets.xcassets */; };
 		A7F877A132D9C53277DF0DE1 /* cough_woman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 97E389D6B796E43968B57A6B /* cough_woman.m4a */; };
 		A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */; };
 		BAFCD2F46C368EDB50EBAF76 /* cough_man.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FAE9D813157E231059D95B78 /* cough_man.m4a */; };
@@ -19,8 +21,10 @@
 
 /* Begin PBXFileReference section */
 		41D5148AE203C898AB0BDAD3 /* water.m4a */ = {isa = PBXFileReference; path = water.m4a; sourceTree = "<group>"; };
+		4D39D14F34538DF5B48468C4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6DDAE321B5759A356CB94AEB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		6F34A8A7861E912334B40941 /* YOLOv3Tiny.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = YOLOv3Tiny.mlmodel; sourceTree = "<group>"; };
+		70E75999599E10C8F20849D9 /* ReadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadView.swift; sourceTree = "<group>"; };
 		7441FF16DB2FFB1345BBE955 /* CameraModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraModel.swift; sourceTree = "<group>"; };
 		848D7BA983090FBA29810D96 /* CheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckView.swift; sourceTree = "<group>"; };
 		96B99AFED66E8B466C667272 /* SoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundView.swift; sourceTree = "<group>"; };
@@ -61,9 +65,11 @@
 		705C054CB9936692F1E46A17 /* ToiletSafe */ = {
 			isa = PBXGroup;
 			children = (
+				4D39D14F34538DF5B48468C4 /* Assets.xcassets */,
 				7441FF16DB2FFB1345BBE955 /* CameraModel.swift */,
 				848D7BA983090FBA29810D96 /* CheckView.swift */,
 				6DDAE321B5759A356CB94AEB /* Info.plist */,
+				70E75999599E10C8F20849D9 /* ReadView.swift */,
 				96B99AFED66E8B466C667272 /* SoundView.swift */,
 				F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */,
 				1F9733B3ADF4F29233575DB7 /* Resources */,
@@ -131,6 +137,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8B3E397051D35137C6A278D6 /* Assets.xcassets in Resources */,
 				BAFCD2F46C368EDB50EBAF76 /* cough_man.m4a in Resources */,
 				A7F877A132D9C53277DF0DE1 /* cough_woman.m4a in Resources */,
 				E392649CD6D6DC01E7BEF3A8 /* water.m4a in Resources */,
@@ -146,6 +153,7 @@
 			files = (
 				DC5035862F2F09570CBC192D /* CameraModel.swift in Sources */,
 				214B5E97EEE31F9BF2F92F1D /* CheckView.swift in Sources */,
+				20065626C1DFE58248A29305 /* ReadView.swift in Sources */,
 				10063B6D4543BECD8EC88FAF /* SoundView.swift in Sources */,
 				A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */,
 				27C438258D7A167F1D67E27F /* YOLOv3Tiny.mlmodel in Sources */,
@@ -165,7 +173,7 @@
 				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ToiletSafe/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "판도라의상자";
+				INFOPLIST_KEY_CFBundleDisplayName = "눈을감자";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "변기 안쪽을 가리고 깨끗한지 확인하기 위해 카메라를 사용합니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -247,7 +255,7 @@
 				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ToiletSafe/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "판도라의상자";
+				INFOPLIST_KEY_CFBundleDisplayName = "눈을감자";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "변기 안쪽을 가리고 깨끗한지 확인하기 위해 카메라를 사용합니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
