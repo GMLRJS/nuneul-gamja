@@ -19,6 +19,15 @@
 
 > 만들면서 내린 기술 결정과 문제 해결 과정은 [눈을감자 기술 결정 정리](https://indigo-comte-2bb.notion.site/42c8b946e39881afb6e2fd02745bf9b6)에 따로 정리했어요.
 
+## 만화로 보는 눈을감자
+
+<table>
+  <tr><td width="33%"><img src="docs/comic/01.png" alt="소개 만화 1/10"></td><td width="33%"><img src="docs/comic/02.png" alt="소개 만화 2/10"></td><td width="33%"><img src="docs/comic/03.png" alt="소개 만화 3/10"></td></tr>
+  <tr><td width="33%"><img src="docs/comic/04.png" alt="소개 만화 4/10"></td><td width="33%"><img src="docs/comic/05.png" alt="소개 만화 5/10"></td><td width="33%"><img src="docs/comic/06.png" alt="소개 만화 6/10"></td></tr>
+  <tr><td width="33%"><img src="docs/comic/07.png" alt="소개 만화 7/10"></td><td width="33%"><img src="docs/comic/08.png" alt="소개 만화 8/10"></td><td width="33%"><img src="docs/comic/09.png" alt="소개 만화 9/10"></td></tr>
+  <tr><td width="33%"><img src="docs/comic/10.png" alt="소개 만화 10/10"></td></tr>
+</table>
+
 ## 무엇을 하나요
 
 칸 문을 열기 전에 폰 화면만 보세요. 변기 안쪽은 처음부터 무지개 무늬로 가려져 있고, 깨끗할 때만 알려 줘요.
