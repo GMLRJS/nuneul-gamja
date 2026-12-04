@@ -21,7 +21,7 @@
 
 ## 만화로 보는 눈을감자
 
-<p align="center"><img src="docs/comic/comic.gif" width="360" alt="소개 만화 (2.5초마다 다음 장으로 넘어가요)"></p>
+<p align="center"><img src="docs/comic/comic.gif" width="360" alt="소개 만화 (1.5초마다 다음 장으로 넘어가요)"></p>
 
 <details>
 <summary>한 장씩 크게 보기</summary>
