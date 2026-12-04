@@ -21,12 +21,19 @@
 
 ## 만화로 보는 눈을감자
 
+<p align="center"><img src="docs/comic/comic.gif" width="360" alt="소개 만화 (2.5초마다 다음 장으로 넘어가요)"></p>
+
+<details>
+<summary>한 장씩 크게 보기</summary>
+
 <table>
   <tr><td width="33%"><img src="docs/comic/01.png" alt="소개 만화 1/10"></td><td width="33%"><img src="docs/comic/02.png" alt="소개 만화 2/10"></td><td width="33%"><img src="docs/comic/03.png" alt="소개 만화 3/10"></td></tr>
   <tr><td width="33%"><img src="docs/comic/04.png" alt="소개 만화 4/10"></td><td width="33%"><img src="docs/comic/05.png" alt="소개 만화 5/10"></td><td width="33%"><img src="docs/comic/06.png" alt="소개 만화 6/10"></td></tr>
   <tr><td width="33%"><img src="docs/comic/07.png" alt="소개 만화 7/10"></td><td width="33%"><img src="docs/comic/08.png" alt="소개 만화 8/10"></td><td width="33%"><img src="docs/comic/09.png" alt="소개 만화 9/10"></td></tr>
   <tr><td width="33%"><img src="docs/comic/10.png" alt="소개 만화 10/10"></td></tr>
 </table>
+
+</details>
 
 ## 무엇을 하나요
 
