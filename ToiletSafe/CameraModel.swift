@@ -77,9 +77,14 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
 
     // MARK: - 변기 안쪽 영역 계산 (화면 가림과 분석이 같은 식을 씀)
 
+    /// 직접 학습한 "변기 안쪽" 모델(ToiletBowl)을 쓰는 중인지.
+    /// true면 상자가 곧 변기 안쪽이라 그대로 가리고, false면 YOLO의 변기 전체 상자에서 안쪽을 어림잡음.
+    static var usesBowlModel = false
+
     /// 무지개로 가릴 영역: 변기 상자에서 물탱크 쪽 위를 뺀 아래 부분 (넉넉하게)
     static func maskRect(for box: CGRect) -> CGRect {
-        CGRect(x: box.minX + box.width * 0.04,
+        if usesBowlModel { return box }
+        return CGRect(x: box.minX + box.width * 0.04,
                y: box.minY + box.height * 0.22,
                width: box.width * 0.92,
                height: box.height * 0.80)
@@ -133,8 +138,11 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         guard !configured else { return }
         configured = true
 
-        // 변기 인식 모델 (COCO 80종 중 "toilet")
-        if let ml = try? YOLOv3Tiny(configuration: MLModelConfiguration()).model,
+        // 변기 인식 모델: 직접 학습한 ToiletBowl(변기 안쪽)이 있으면 그걸, 없으면 YOLOv3Tiny(COCO "toilet")
+        let bowl = Bundle.main.url(forResource: "ToiletBowl", withExtension: "mlmodelc")
+            .flatMap { try? MLModel(contentsOf: $0) }
+        Self.usesBowlModel = bowl != nil
+        if let ml = bowl ?? (try? YOLOv3Tiny(configuration: MLModelConfiguration()).model),
            let vnModel = try? VNCoreMLModel(for: ml) {
             let r = VNCoreMLRequest(model: vnModel)
             r.imageCropAndScaleOption = .scaleFill
@@ -211,7 +219,8 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         let handler = VNImageRequestHandler(cvPixelBuffer: pixel, orientation: .up)
         try? handler.perform([request])
         let toilets = (request.results as? [VNRecognizedObjectObservation] ?? []).filter { obs in
-            obs.labels.first(where: { $0.identifier == "toilet" }).map { $0.confidence >= Tuning.toiletMinConfidence } ?? false
+            obs.labels.first(where: { $0.identifier == (Self.usesBowlModel ? "bowl" : "toilet") })
+                .map { $0.confidence >= Tuning.toiletMinConfidence } ?? false
         }
         guard let best = toilets.max(by: { $0.boundingBox.area < $1.boundingBox.area }) else { return nil }
         let b = best.boundingBox

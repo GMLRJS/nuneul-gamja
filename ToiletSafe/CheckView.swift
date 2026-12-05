@@ -112,8 +112,9 @@ struct CheckView: View {
                           y: off.y + r.minY * shown.height,
                           width: r.width * shown.width,
                           height: r.height * shown.height)
-        // 흔들릴 때 안이 비치지 않도록 조금 더 크게
-        return rect.insetBy(dx: -rect.width * 0.06, dy: -rect.height * 0.06)
+        // 흔들릴 때 안이 비치지 않도록 조금 더 크게 (안쪽 모델은 상자가 딱 맞아서 더 넉넉하게)
+        let grow: CGFloat = CameraModel.usesBowlModel ? 0.14 : 0.06
+        return rect.insetBy(dx: -rect.width * grow, dy: -rect.height * grow)
     }
 }
 

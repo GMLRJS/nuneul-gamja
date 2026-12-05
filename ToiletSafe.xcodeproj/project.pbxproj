@@ -15,6 +15,7 @@
 		A7F877A132D9C53277DF0DE1 /* cough_woman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 97E389D6B796E43968B57A6B /* cough_woman.m4a */; };
 		A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */; };
 		BAFCD2F46C368EDB50EBAF76 /* cough_man.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FAE9D813157E231059D95B78 /* cough_man.m4a */; };
+		D5162577694213013556AFAF /* ToiletBowl.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 9F90E627C07FE01F770C0067 /* ToiletBowl.mlmodel */; };
 		DC5035862F2F09570CBC192D /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7441FF16DB2FFB1345BBE955 /* CameraModel.swift */; };
 		E392649CD6D6DC01E7BEF3A8 /* water.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 41D5148AE203C898AB0BDAD3 /* water.m4a */; };
 /* End PBXBuildFile section */
@@ -29,6 +30,7 @@
 		848D7BA983090FBA29810D96 /* CheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckView.swift; sourceTree = "<group>"; };
 		96B99AFED66E8B466C667272 /* SoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundView.swift; sourceTree = "<group>"; };
 		97E389D6B796E43968B57A6B /* cough_woman.m4a */ = {isa = PBXFileReference; path = cough_woman.m4a; sourceTree = "<group>"; };
+		9F90E627C07FE01F770C0067 /* ToiletBowl.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = ToiletBowl.mlmodel; sourceTree = "<group>"; };
 		F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToiletSafeApp.swift; sourceTree = "<group>"; };
 		F4F916ABA8D927F24E06DF14 /* ToiletSafe.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ToiletSafe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FAE9D813157E231059D95B78 /* cough_man.m4a */ = {isa = PBXFileReference; path = cough_man.m4a; sourceTree = "<group>"; };
@@ -71,6 +73,7 @@
 				6DDAE321B5759A356CB94AEB /* Info.plist */,
 				70E75999599E10C8F20849D9 /* ReadView.swift */,
 				96B99AFED66E8B466C667272 /* SoundView.swift */,
+				9F90E627C07FE01F770C0067 /* ToiletBowl.mlmodel */,
 				F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */,
 				1F9733B3ADF4F29233575DB7 /* Resources */,
 			);
@@ -155,6 +158,7 @@
 				214B5E97EEE31F9BF2F92F1D /* CheckView.swift in Sources */,
 				20065626C1DFE58248A29305 /* ReadView.swift in Sources */,
 				10063B6D4543BECD8EC88FAF /* SoundView.swift in Sources */,
+				D5162577694213013556AFAF /* ToiletBowl.mlmodel in Sources */,
 				A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */,
 				27C438258D7A167F1D67E27F /* YOLOv3Tiny.mlmodel in Sources */,
 			);

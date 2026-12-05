@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>변기 안쪽 상자 그리기</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1b1b1f; color: #eee; font: 14px -apple-system, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; gap: 16px; align-items: center; padding: 10px 16px; background: #26262c; }
+  header b { font-size: 16px; }
+  #bar { flex: 1; height: 6px; background: #3a3a42; border-radius: 3px; overflow: hidden; }
+  #fill { height: 100%; background: #f5c518; width: 0; }
+  #stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 12px; }
+  canvas { max-width: 100%; max-height: 100%; cursor: crosshair; }
+  footer { padding: 8px 16px; background: #26262c; color: #aaa; display: flex; gap: 18px; flex-wrap: wrap; }
+  kbd { background: #3a3a42; border-radius: 4px; padding: 1px 6px; color: #fff; }
+  #tag { padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+  .done { background: #2e7d32; } .skip { background: #8e2b2b; } .todo { background: #555; } .carry { background: #b8860b; }
+</style>
+</head>
+<body>
+<header>
+  <b id="pos">-</b>
+  <span id="tag" class="todo">-</span>
+  <div id="bar"><div id="fill"></div></div>
+  <span id="count">-</span>
+</header>
+<div id="stage"><canvas id="cv"></canvas></div>
+<footer>
+  <span>끌어서 상자 그리기 · 모서리 끌면 크기 · 안쪽 끌면 이동</span>
+  <span><kbd>→</kbd><kbd>Space</kbd> 저장하고 다음 (상자 그대로 이어짐)</span>
+  <span><kbd>←</kbd> 이전</span>
+  <span><kbd>X</kbd> 변기 안 보임 (건너뜀)</span>
+  <span><kbd>J</kbd> 아직 안 한 사진으로</span>
+</footer>
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let images = [], state = {}, i = 0, img = new Image(), box = null, carried = false;
+let drag = null; // {mode:'new'|'move'|'corner', sx, sy, orig, corner}
+
+async function init() {
+  const r = await (await fetch('/api/list')).json();
+  images = r.images; state = r.state;
+  if (!images.length) { document.getElementById('pos').textContent = 'frames/ 에 사진이 없어요. ./extract.sh 먼저'; return; }
+  i = images.findIndex(n => !state[n]); if (i < 0) i = 0;
+  load(null);
+}
+
+function load(prevBox) {
+  const name = images[i], s = state[name];
+  img = new Image();
+  img.onload = () => {
+    cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+    if (s && s.box) { box = s.box.slice(); carried = false; }
+    else if (s && s.skip) { box = null; carried = false; }
+    else if (prevBox) { box = prevBox.slice(); carried = true; }
+    else { box = null; carried = false; }
+    draw(); info();
+  };
+  img.src = 'frames/' + encodeURIComponent(name);
+}
+
+function info() {
+  const name = images[i], s = state[name];
+  const labeled = Object.values(state).filter(v => v.box && !v.skip).length;
+  const doneAll = Object.keys(state).length;
+  document.getElementById('pos').textContent = `${i + 1} / ${images.length}  ${name}`;
+  const tag = document.getElementById('tag');
+  if (s && s.skip) { tag.textContent = '건너뜀'; tag.className = 'skip'; }
+  else if (s && s.box && !carried) { tag.textContent = '저장됨'; tag.className = 'done'; }
+  else if (carried) { tag.textContent = '앞 상자 이어짐 (확인 후 →)'; tag.className = 'carry'; }
+  else { tag.textContent = '상자 그려주세요'; tag.className = 'todo'; }
+  document.getElementById('count').textContent = `상자 ${labeled}장 · 확인 ${doneAll}/${images.length}`;
+  document.getElementById('fill').style.width = (100 * doneAll / images.length) + '%';
+}
+
+function draw() {
+  ctx.drawImage(img, 0, 0);
+  if (!box) return;
+  const [x, y, w, h] = box, lw = Math.max(2, cv.width / 300);
+  ctx.fillStyle = 'rgba(245,197,24,0.15)'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = carried ? '#ffb300' : '#f5c518'; ctx.lineWidth = lw;
+  ctx.setLineDash(carried ? [lw * 4, lw * 3] : []); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
+  // 앱에서 보일 타원
+  ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = lw / 1.5;
+  ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.stroke();
+  const hs = handle();
+  ctx.fillStyle = '#fff';
+  for (const [cx, cy] of corners()) ctx.fillRect(cx - hs / 2, cy - hs / 2, hs, hs);
+}
+
+const handle = () => Math.max(10, cv.width / 50);
+const corners = () => { const [x, y, w, h] = box; return [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]; };
+
+function pt(e) {
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height];
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+cv.addEventListener('mousedown', e => {
+  const [px, py] = pt(e);
+  if (box) {
+    const hs = handle() * 1.2;
+    const c = corners().findIndex(([cx, cy]) => Math.abs(px - cx) < hs && Math.abs(py - cy) < hs);
+    if (c >= 0) { drag = { mode: 'corner', corner: c, orig: box.slice() }; return; }
+    const [x, y, w, h] = box;
+    if (px > x && px < x + w && py > y && py < y + h) { drag = { mode: 'move', sx: px, sy: py, orig: box.slice() }; return; }
+  }
+  drag = { mode: 'new', sx: px, sy: py };
+});
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  let [px, py] = pt(e); px = clamp(px, 0, cv.width); py = clamp(py, 0, cv.height);
+  if (drag.mode === 'new') {
+    box = [Math.min(drag.sx, px), Math.min(drag.sy, py), Math.abs(px - drag.sx), Math.abs(py - drag.sy)];
+  } else if (drag.mode === 'move') {
+    const [x, y, w, h] = drag.orig;
+    box = [clamp(x + px - drag.sx, 0, cv.width - w), clamp(y + py - drag.sy, 0, cv.height - h), w, h];
+  } else {
+    const [x, y, w, h] = drag.orig;
+    const fx = drag.corner % 2 ? x : x + w, fy = drag.corner < 2 ? y + h : y; // 반대쪽 고정점
+    box = [Math.min(fx, px), Math.min(fy, py), Math.abs(px - fx), Math.abs(py - fy)];
+  }
+  carried = false; draw();
+});
+window.addEventListener('mouseup', () => {
+  if (drag && box && (box[2] < 8 || box[3] < 8)) box = null;
+  if (drag) { drag = null; draw(); info(); }
+});
+
+async function save(skip) {
+  const name = images[i];
+  const item = { image: name, box: skip ? null : box && box.map(v => Math.round(v * 10) / 10), skip: !!skip };
+  state[name] = { box: item.box, skip: item.skip };
+  await fetch('/api/save', { method: 'POST', body: JSON.stringify(item) });
+}
+
+window.addEventListener('keydown', async e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    if (!box) { flash(); return; }
+    await save(false);
+    const keep = box.slice();
+    if (i < images.length - 1) { i++; load(keep); } else { carried = false; info(); alert('마지막 사진까지 했어요!'); }
+  } else if (e.key === 'ArrowLeft') {
+    if (i > 0) { i--; load(null); }
+  } else if (e.key === 'x' || e.key === 'X') {
+    const keep = box && box.slice();
+    await save(true);
+    if (i < images.length - 1) { i++; load(keep); } else info();
+  } else if (e.key === 'j' || e.key === 'J') {
+    const k = images.findIndex(n => !state[n]);
+    if (k >= 0) { i = k; load(null); }
+  }
+});
+
+function flash() {
+  const t = document.getElementById('tag'); t.textContent = '상자를 먼저 그리거나 X로 건너뛰기'; t.className = 'skip';
+}
+init();
+</script>
+</body>
+</html>

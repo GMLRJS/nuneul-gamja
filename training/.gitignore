@@ -1,0 +1,5 @@
+videos/
+frames/
+*.mlmodel
+*.mlmodelc
+predictions.json
