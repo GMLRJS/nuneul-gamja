@@ -15,7 +15,7 @@
 눈을감자
 
 **부제 (30자)**
-화장실 칸 열기 전에 미리 가려줌
+화장실 테러 피하기
 
 **홍보 문구 (170자)**
 공중화장실 칸 문을 열기 전에 폰 화면으로 먼저 보세요. 변기 안쪽은 처음부터 무지개로 가려 두고, 깨끗할 때만 알려줘요.
@@ -25,17 +25,21 @@
 눈을감자는 문을 열 때 폰 화면으로 먼저 보게 해 주는 앱이에요.
 
 ■ 처음부터 가려 둬요
-카메라로 변기를 비추면 변기 안쪽을 무지개 무늬로 바로 가려요. 변기를 못 찾으면 화면 가운데를 가려요.
+카메라로 변기를 비추면 변기 안쪽만 찾아서 무지개 무늬로 바로 가려요. 위에서 내려다봐도 따라가요. 변기를 못 찾으면 화면 가운데를 가려요.
 
 ■ 깨끗할 때만 SAFE
 안쪽 색을 살펴보고 깨끗하면 SAFE, 애매하면 CAUTION, 뭔가 있으면 WARNING을 보여줘요. 가림은 그대로 둔 채로요.
+SAFE일 때만 "안쪽 보기"로 가림을 걷어 직접 확인할 수 있어요.
 
 ■ 소리
 · 물소리: 누르면 계속 나와요
 · 헛기침: 노크 대신 "어흠!" (아저씨 / 아줌마)
 
 ■ 읽을거리
-공중화장실엔 샴푸 뒷면이 없어서, 샴푸·린스·섬유유연제 뒷면 같은 읽을거리를 넣었어요.
+샴푸부터 변기 세정제까지 제품 뒷면 17개를 넣었어요.
+
+■ 칸 고르기 게임
+칸 문 중 하나를 골라 여는 운빨 게임이에요. 깨끗하면 SAFE, 테러 칸이면 끝. 파리·냄새·휴지 단서를 잘 보세요. 가끔 속임수도 있어요.
 
 ■ 아무것도 저장하지 않아요
 카메라 화면은 폰 안에서 바로 처리하고 끝나요. 사진이나 영상을 저장하거나 어디로 보내지 않아요. 인터넷 연결도 쓰지 않아요.
@@ -43,10 +47,12 @@
 ※ 판정은 색으로 대충 보는 거라 틀릴 수 있어요.
 
 **키워드 (100자)**
-화장실,공중화장실,변기,가림,물소리,헛기침,노크,화장실칸,에티켓,소리,유머,재미
+화장실,공중화장실,변기,가림,물소리,헛기침,노크,화장실칸,에티켓,소리,유머,재미,게임
 
-**새로운 기능 (1.0)**
-눈을감자 첫 버전이에요.
+**새로운 기능 (1.1)**
+· 변기 안쪽을 더 잘 찾아요. 위에서 내려다봐도 안쪽에 딱 맞게 가려요.
+· 읽을거리를 17개로 늘리고 길게 채웠어요.
+· 칸 고르기 게임이 생겼어요.
 
 ---
 
@@ -66,17 +72,20 @@ Ever opened a restroom stall and seen something you wish you hadn't?
 Nuneul Gamja lets you look through your phone first.
 
 ■ Covered from the start
-Point the camera at the toilet and the inside of the bowl is instantly covered with a rainbow pattern. If no toilet is found, the center of the screen is covered.
+Point the camera at the toilet and the inside of the bowl is found and instantly covered with a rainbow pattern, even when looking straight down. If no toilet is found, the center of the screen is covered.
 
 ■ SAFE only when it's clean
-The app checks the colors inside and shows SAFE, CAUTION or WARNING — while keeping the cover on.
+The app checks the colors inside and shows SAFE, CAUTION or WARNING — while keeping the cover on. Only when it says SAFE can you tap "Look inside" to lift the cover.
 
 ■ Sounds
 · Running water, on repeat
 · A polite "ahem!" cough instead of knocking
 
 ■ Something to read
-Public restrooms have no shampoo bottles to read, so we put some in.
+The backs of 17 products, from shampoo to toilet cleaner, to read while you sit.
+
+■ Pick-a-stall game
+Pick a stall door and open it. Clean means SAFE, a disaster means game over. Watch for flies, smells and trailing toilet paper — but some clues are fake.
 
 ■ Nothing is saved
 The camera feed is processed on the phone and discarded. No photos or videos are saved or sent anywhere. The app does not use the internet.
