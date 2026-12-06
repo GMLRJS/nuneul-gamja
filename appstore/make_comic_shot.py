@@ -3,7 +3,7 @@
 import os, re, subprocess, sys
 CARDS = os.path.expanduser('~/Documents/프로불편러/카드/판도라의상자')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'screenshots_1.1', '1_만화.png')
-TITLE = sys.argv[2] if len(sys.argv) > 2 else '문 열기 전에 폰으로 먼저 봅니다'
+TITLE = sys.argv[2] if len(sys.argv) > 2 else '성능 확실합니다'
 CH = sys.argv[1]
 
 def card(name):
@@ -14,7 +14,7 @@ def card(name):
     s = re.sub(r'class="pop"', '', s)
     return s.replace('<svg ', '<svg width="607" height="759" ', 1)
 
-panels = ''.join(f'<div class="p">{card(n)}</div>' for n in ('2_열까', '3_불편함', '4_살짝', '5_안심'))
+panels = ''.join(f'<div class="p">{card(n)}</div>' for n in ('1_표지', '4_살짝', '5_안심', '9_마무리'))
 html = f'''<meta charset=utf-8><style>
 html,body{{margin:0;width:1320px;height:2868px;background:#F2EEE6;font-family:"Apple SD Gothic Neo";}}
 h1{{position:absolute;top:452px;width:100%;text-align:center;margin:0;font-size:66px;font-weight:800;color:#1d1a24;letter-spacing:-1px}}
