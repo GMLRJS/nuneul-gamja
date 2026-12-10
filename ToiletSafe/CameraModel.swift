@@ -118,6 +118,16 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         queue.async {
             self.setTorch(false)
             if self.session.isRunning { self.session.stopRunning() }
+            // 지난 판정이 남으면 다른 탭에서도 경고 진동이 계속 울리고, 돌아왔을 때 옛 결과가 보임
+            self.smoothBox = nil
+            self.missCount = 0
+            self.history.removeAll()
+            self.shaky = false
+            self.cautionSince = nil
+            DispatchQueue.main.async {
+                self.toiletBox = nil
+                self.verdict = .searching
+            }
         }
     }
 

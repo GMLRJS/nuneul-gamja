@@ -5,6 +5,8 @@ struct CheckView: View {
     @StateObject private var camera = CameraModel()
     @State private var reveal = false
     @State private var flash = false
+    /// 확인 탭이 보이는 동안에만 진동
+    @State private var visible = false
     private let alarm = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -45,10 +47,11 @@ struct CheckView: View {
             }
         }
         .background(Color.black)
-        .onAppear { camera.start() }
-        .onDisappear { camera.stop(); reveal = false }
+        .onAppear { visible = true; camera.start() }
+        .onDisappear { visible = false; camera.stop(); reveal = false; flash = false }
         .onChange(of: camera.verdict) { old, new in
             if new != .safe { reveal = false }
+            guard visible else { return }
             if new == .safe && old != .safe {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             }
@@ -57,7 +60,7 @@ struct CheckView: View {
             }
         }
         .onReceive(alarm) { _ in
-            guard camera.verdict == .warning else { flash = false; return }
+            guard visible, camera.verdict == .warning else { flash = false; return }
             flash.toggle()
             if flash { UINotificationFeedbackGenerator().notificationOccurred(.error) }
         }
