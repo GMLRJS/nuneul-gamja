@@ -38,8 +38,10 @@ SAFE일 때만 "안쪽 보기"로 가림을 걷어 직접 확인할 수 있어�
 ■ 읽을거리
 샴푸부터 변기 세정제까지 제품 뒷면 17개를 넣었어요.
 
-■ 칸 고르기 게임
-칸 문 중 하나를 골라 여는 운빨 게임이에요. 깨끗하면 SAFE, 테러 칸이면 끝. 파리·냄새·휴지 단서를 잘 보세요. 가끔 속임수도 있어요.
+■ 게임 3개
+· 칸 고르기: 칸 문 중 하나를 골라 여는 운빨 게임이에요. 깨끗하면 SAFE, 테러 칸이면 끝. 가끔 속임수도 있어요.
+· 노크 대답: 밖에서 노크하면 같은 박자로 문을 두드려 대답해요. 틀리면 문이 열려요.
+· 명사수: 소변기 안 파리를 시간 안에 다 맞혀요. 단계마다 파리가 늘고, 급하게 움직이면 나한테 튀어요.
 
 ■ 아무것도 저장하지 않아요
 카메라 화면은 폰 안에서 바로 처리하고 끝나요. 사진이나 영상을 저장하거나 어디로 보내지 않아요. 인터넷 연결도 쓰지 않아요.
@@ -48,6 +50,10 @@ SAFE일 때만 "안쪽 보기"로 가림을 걷어 직접 확인할 수 있어�
 
 **키워드 (100자)**
 화장실,공중화장실,변기,가림,물소리,헛기침,노크,화장실칸,에티켓,소리,유머,재미,게임
+
+**새로운 기능 (1.2)**
+· 게임이 2개 늘었어요. 노크 대답, 명사수.
+· 다른 탭으로 넘어가도 진동이 계속 울리던 문제를 고쳤어요.
 
 **새로운 기능 (1.1)**
 · 변기 안쪽을 더 잘 찾아요. 위에서 내려다봐도 안쪽에 딱 맞게 가려요.
@@ -84,8 +90,10 @@ The app checks the colors inside and shows SAFE, CAUTION or WARNING — while ke
 ■ Something to read
 The backs of 17 products, from shampoo to toilet cleaner, to read while you sit.
 
-■ Pick-a-stall game
-Pick a stall door and open it. Clean means SAFE, a disaster means game over. Watch for flies, smells and trailing toilet paper — but some clues are fake.
+■ Three games
+· Pick a Stall: open a stall door. Clean means SAFE, a disaster means game over. Some clues are fake.
+· Knock Back: answer the knock on your door with the same rhythm, or the door opens.
+· Sharpshooter: hit every fly in the urinal before time runs out. More flies each stage, and rushing splashes back on you.
 
 ■ Nothing is saved
 The camera feed is processed on the phone and discarded. No photos or videos are saved or sent anywhere. The app does not use the internet.

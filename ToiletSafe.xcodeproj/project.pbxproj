@@ -11,17 +11,24 @@
 		20065626C1DFE58248A29305 /* ReadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70E75999599E10C8F20849D9 /* ReadView.swift */; };
 		214B5E97EEE31F9BF2F92F1D /* CheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848D7BA983090FBA29810D96 /* CheckView.swift */; };
 		27C438258D7A167F1D67E27F /* YOLOv3Tiny.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 6F34A8A7861E912334B40941 /* YOLOv3Tiny.mlmodel */; };
+		70B0FD00A5DA2FE5663D82E7 /* StallGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB6805EBBFF35847F640EA7 /* StallGameView.swift */; };
+		7652C9A8785773750A804B9C /* knock.wav in Resources */ = {isa = PBXBuildFile; fileRef = AC37A4BEC8AA4B891FBBD385 /* knock.wav */; };
 		8B3E397051D35137C6A278D6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4D39D14F34538DF5B48468C4 /* Assets.xcassets */; };
 		A7F877A132D9C53277DF0DE1 /* cough_woman.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 97E389D6B796E43968B57A6B /* cough_woman.m4a */; };
 		A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */; };
+		B6AEBA73E7E8E1B6EF4F2093 /* ShooterGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2701E0EC879A6A0908B50093 /* ShooterGameView.swift */; };
 		BAFCD2F46C368EDB50EBAF76 /* cough_man.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FAE9D813157E231059D95B78 /* cough_man.m4a */; };
 		D5162577694213013556AFAF /* ToiletBowl.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 9F90E627C07FE01F770C0067 /* ToiletBowl.mlmodel */; };
 		D53C316FF1161EB4C0C09AC9 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9FCE45299FF325C3CD0DE82 /* GameView.swift */; };
 		DC5035862F2F09570CBC192D /* CameraModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7441FF16DB2FFB1345BBE955 /* CameraModel.swift */; };
 		E392649CD6D6DC01E7BEF3A8 /* water.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 41D5148AE203C898AB0BDAD3 /* water.m4a */; };
+		FEFFD16D09FA4A24FD2314CC /* KnockGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E7CB7953FED692D7FD90395 /* KnockGameView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		1CB6805EBBFF35847F640EA7 /* StallGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StallGameView.swift; sourceTree = "<group>"; };
+		2701E0EC879A6A0908B50093 /* ShooterGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShooterGameView.swift; sourceTree = "<group>"; };
+		2E7CB7953FED692D7FD90395 /* KnockGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnockGameView.swift; sourceTree = "<group>"; };
 		41D5148AE203C898AB0BDAD3 /* water.m4a */ = {isa = PBXFileReference; path = water.m4a; sourceTree = "<group>"; };
 		4D39D14F34538DF5B48468C4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6DDAE321B5759A356CB94AEB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -32,6 +39,7 @@
 		96B99AFED66E8B466C667272 /* SoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundView.swift; sourceTree = "<group>"; };
 		97E389D6B796E43968B57A6B /* cough_woman.m4a */ = {isa = PBXFileReference; path = cough_woman.m4a; sourceTree = "<group>"; };
 		9F90E627C07FE01F770C0067 /* ToiletBowl.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = ToiletBowl.mlmodel; sourceTree = "<group>"; };
+		AC37A4BEC8AA4B891FBBD385 /* knock.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = knock.wav; sourceTree = "<group>"; };
 		E9FCE45299FF325C3CD0DE82 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToiletSafeApp.swift; sourceTree = "<group>"; };
 		F4F916ABA8D927F24E06DF14 /* ToiletSafe.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ToiletSafe.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -52,6 +60,7 @@
 			children = (
 				FAE9D813157E231059D95B78 /* cough_man.m4a */,
 				97E389D6B796E43968B57A6B /* cough_woman.m4a */,
+				AC37A4BEC8AA4B891FBBD385 /* knock.wav */,
 				41D5148AE203C898AB0BDAD3 /* water.m4a */,
 				6F34A8A7861E912334B40941 /* YOLOv3Tiny.mlmodel */,
 			);
@@ -74,8 +83,11 @@
 				848D7BA983090FBA29810D96 /* CheckView.swift */,
 				E9FCE45299FF325C3CD0DE82 /* GameView.swift */,
 				6DDAE321B5759A356CB94AEB /* Info.plist */,
+				2E7CB7953FED692D7FD90395 /* KnockGameView.swift */,
 				70E75999599E10C8F20849D9 /* ReadView.swift */,
+				2701E0EC879A6A0908B50093 /* ShooterGameView.swift */,
 				96B99AFED66E8B466C667272 /* SoundView.swift */,
+				1CB6805EBBFF35847F640EA7 /* StallGameView.swift */,
 				9F90E627C07FE01F770C0067 /* ToiletBowl.mlmodel */,
 				F2EA9DBBB05F92B497A30EF0 /* ToiletSafeApp.swift */,
 				1F9733B3ADF4F29233575DB7 /* Resources */,
@@ -146,6 +158,7 @@
 				8B3E397051D35137C6A278D6 /* Assets.xcassets in Resources */,
 				BAFCD2F46C368EDB50EBAF76 /* cough_man.m4a in Resources */,
 				A7F877A132D9C53277DF0DE1 /* cough_woman.m4a in Resources */,
+				7652C9A8785773750A804B9C /* knock.wav in Resources */,
 				E392649CD6D6DC01E7BEF3A8 /* water.m4a in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -160,8 +173,11 @@
 				DC5035862F2F09570CBC192D /* CameraModel.swift in Sources */,
 				214B5E97EEE31F9BF2F92F1D /* CheckView.swift in Sources */,
 				D53C316FF1161EB4C0C09AC9 /* GameView.swift in Sources */,
+				FEFFD16D09FA4A24FD2314CC /* KnockGameView.swift in Sources */,
 				20065626C1DFE58248A29305 /* ReadView.swift in Sources */,
+				B6AEBA73E7E8E1B6EF4F2093 /* ShooterGameView.swift in Sources */,
 				10063B6D4543BECD8EC88FAF /* SoundView.swift in Sources */,
+				70B0FD00A5DA2FE5663D82E7 /* StallGameView.swift in Sources */,
 				D5162577694213013556AFAF /* ToiletBowl.mlmodel in Sources */,
 				A99D60723152615F5D09CF8A /* ToiletSafeApp.swift in Sources */,
 				27C438258D7A167F1D67E27F /* YOLOv3Tiny.mlmodel in Sources */,
@@ -177,7 +193,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ToiletSafe/Info.plist;
@@ -190,7 +206,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.toiletsafe.app7341;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -259,7 +275,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ToiletSafe/Info.plist;
@@ -272,7 +288,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.toiletsafe.app7341;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
