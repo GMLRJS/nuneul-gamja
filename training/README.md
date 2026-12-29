@@ -8,4 +8,4 @@
 4. `swift train.swift` 를 실행한다(반복 2000번, 몇 분 걸림). 검증 정답률은 학습에 안 쓴 동영상으로 잰 값이다.
 5. `ToiletBowl.mlmodel` 을 `../ToiletSafe/` 에 복사하고 `xcodegen generate` 후 빌드한다.
    - 앱은 ToiletBowl 이 들어 있으면 그 상자를 그대로 가림 영역으로 쓰고, 없으면 YOLOv3Tiny 를 쓴다.
-   - 관련 코드: `CameraModel.usesBowlModel`, `CameraModel.maskRect`.
+   - 관련 코드: `Check/ToiletFinder.swift`, `Check/ToiletBox.swift`.
